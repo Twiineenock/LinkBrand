@@ -90,7 +90,7 @@ I'm interested in your website services. Here are my details:
 Name: ${name}
 Email: ${email}
 Service Requested: ${service}
-Include QR T-Shirt: ${tshirt ? 'Yes (+$29)' : 'No'}
+Include QR T-Shirt: ${tshirt ? 'Yes (+$5)' : 'No'}
 
 Message:
 ${message}
@@ -112,6 +112,9 @@ ${name}`;
         
         submitBtn.textContent = 'Opening Email Client...';
         submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        
+        // Clear form inputs
+        contactForm.reset();
         
         // Reset button after 3 seconds
         setTimeout(() => {
@@ -235,6 +238,51 @@ const codeWindow = document.querySelector('.code-window');
 if (codeWindow) {
     codeObserver.observe(codeWindow);
 }
+
+// Image Modal functionality
+const modal = document.getElementById('imageModal');
+const modalImg = document.getElementById('modalImage');
+const modalName = document.getElementById('modalName');
+const modalRole = document.getElementById('modalRole');
+const closeBtn = document.getElementsByClassName('close')[0];
+
+// Add click event to founder images
+document.querySelectorAll('.founder-img').forEach(img => {
+    img.addEventListener('click', function() {
+        const founderCard = this.closest('.founder-card');
+        const name = founderCard.querySelector('h3').textContent;
+        const role = founderCard.querySelector('.founder-role').textContent;
+        
+        modalImg.src = this.src;
+        modalImg.alt = this.alt;
+        modalName.textContent = name;
+        modalRole.textContent = role;
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+});
+
+// Close modal when clicking the X
+closeBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto'; // Restore scrolling
+});
+
+// Close modal when clicking outside the image
+modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.style.display === 'block') {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+});
 
 // Add click effect to buttons
 document.querySelectorAll('.btn').forEach(btn => {
